@@ -48,6 +48,20 @@ class ListTableViewController: UITableViewController {
         return cell
     }
     
+    // MARK: 스와이프해서 데이터, 셀 삭제
+    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        if editingStyle == .delete {
+            stuffList.remove(at: indexPath.row)
+            
+            tableView.deleteRows(at: [indexPath], with: .automatic)
+        }
+    }
+    
+    // MARK: Delete -> 삭제로 변경
+    override func tableView(_ tableView: UITableView, titleForDeleteConfirmationButtonForRowAt indexPath: IndexPath) -> String? {
+        return "삭제"
+    }
+    
     // MARK: addTextField 완료 버튼 눌렀을 때 TableViewCell에 추가
     @IBAction func addTextFieldDidEndOnExit(_ sender: UITextField) {
         stuffList.append(addTextField.text!)
