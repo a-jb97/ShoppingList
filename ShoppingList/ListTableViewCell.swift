@@ -17,9 +17,9 @@ class ListTableViewCell: UITableViewCell {
     
     override func awakeFromNib() {
         checkButton.setImage(UIImage(systemName: "circle"), for: .normal)
-        checkButton.tintColor = .darkGray
+        checkButton.tintColor = .lightGray
         
         favoriteButton.setImage(UIImage(systemName: "star"), for: .normal)
-        favoriteButton.tintColor = .darkGray
+        favoriteButton.tintColor = .lightGray
     }
 }
