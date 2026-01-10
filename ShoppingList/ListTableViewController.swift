@@ -97,4 +97,13 @@ class ListTableViewController: UITableViewController {
         
         navigationController?.pushViewController(vc, animated: true)
     }
+    
+    // MARK: DateFormatter로 날짜 형식 변환
+    private func generateDateFormat(date: Date) -> String {
+        let format = DateFormatter()
+        
+        format.dateFormat = "yy.MM.dd"
+        
+        return format.string(from: date)
+    }
 }
