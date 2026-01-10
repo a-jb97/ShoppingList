@@ -83,6 +83,26 @@ class ListTableViewController: UITableViewController {
         tableView.reloadData()
     }
     
+    // MARK: 즐겨찾기 버튼 기능 메서드
+    @objc private func favoriteButtonTapped(_ sender: UIButton) {
+        if shoppingDataList[sender.tag].isFavorite == true {
+            shoppingDataList[sender.tag].isFavorite = false
+            
+            sender.setImage(UIImage(systemName: "star"), for: .normal)
+            sender.tintColor = .lightGray
+        } else {
+            shoppingDataList[sender.tag].isFavorite = true
+            
+            sender.setImage(UIImage(systemName: "star.fill"), for: .normal)
+            sender.tintColor = .accent
+        }
+        
+        print(shoppingDataList[sender.tag].isFavorite)
+        
+        tableView.reloadData()
+    }
+    
+    
     // MARK: 스와이프해서 데이터, 셀 삭제
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
