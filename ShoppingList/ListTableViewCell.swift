@@ -10,14 +10,14 @@ import UIKit
 class ListTableViewCell: UITableViewCell {
     static let identifier = "ListTableViewCell"
     
-    @IBOutlet var checkButton: UIButton!
+    @IBOutlet var doneButton: UIButton!
     @IBOutlet var stuffNameLabel: UILabel!
     @IBOutlet var dateLabel: UILabel!
     @IBOutlet var favoriteButton: UIButton!
     
     override func awakeFromNib() {
-        checkButton.setImage(UIImage(systemName: "circle"), for: .normal)
-        checkButton.tintColor = .lightGray
+        doneButton.setImage(UIImage(systemName: "circle"), for: .normal)
+        doneButton.tintColor = .lightGray
         
         favoriteButton.setImage(UIImage(systemName: "star"), for: .normal)
         favoriteButton.tintColor = .lightGray

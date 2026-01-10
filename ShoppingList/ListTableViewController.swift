@@ -7,6 +7,14 @@
 
 import UIKit
 
+// MARK: 쇼핑 리스트 데이터 구조체
+struct ShoppingData {
+    let stuffName: String
+    let date: Date = Date()
+    var isFavorite: Bool
+    var isDone: Bool
+}
+
 class ListTableViewController: UITableViewController {
     @IBOutlet var addTextField: UITextField!
     
@@ -16,7 +24,11 @@ class ListTableViewController: UITableViewController {
     @IBOutlet var doneBackgroundView: UIView!
     @IBOutlet var doneLabel: UILabel!
     
-    var stuffList: [String] = ["오버핏 스트라이프 셔츠", "유기농 우유 1L", "러닝화", "맥세이프 충전기"]
+    var shoppingDataList: [
+        ShoppingData] = [
+            ShoppingData(stuffName: "오버핏 스트라이프 셔츠", isFavorite: false, isDone: false),
+            ShoppingData(stuffName: "맥세이프 충전기", isFavorite: false, isDone: false)
+        ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -36,22 +48,45 @@ class ListTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return stuffList.count
+        return shoppingDataList.count
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: ListTableViewCell.identifier, for: indexPath) as! ListTableViewCell
         
-        cell.stuffNameLabel.text = stuffList[indexPath.row]
+        cell.stuffNameLabel.text = shoppingDataList[indexPath.row].stuffName
+        cell.dateLabel.text = generateDateFormat(date: shoppingDataList[indexPath.row].date)
+        
+        cell.doneButton.tag = indexPath.row
+        cell.doneButton.addTarget(self, action: #selector(doneButtonTapped), for: .touchUpInside)
         
         return cell
+    }
+    
+    // MARK: 완료 버튼 기능 메서드
+    @objc private func doneButtonTapped(_ sender: UIButton) {
+        if shoppingDataList[sender.tag].isDone == true {
+            shoppingDataList[sender.tag].isDone = false
+            
+            sender.setImage(UIImage(systemName: "circle"), for: .normal)
+            sender.tintColor = .lightGray
+        } else {
+            shoppingDataList[sender.tag].isDone = true
+            
+            sender.setImage(UIImage(systemName: "checkmark.circle.fill"), for: .normal)
+            sender.tintColor = .accent
+        }
+        
+        print(shoppingDataList[sender.tag].isDone)
+        
+        tableView.reloadData()
     }
     
     // MARK: 스와이프해서 데이터, 셀 삭제
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
-            stuffList.remove(at: indexPath.row)
+            shoppingDataList.remove(at: indexPath.row)
             
             tableView.deleteRows(at: [indexPath], with: .automatic)
         }
@@ -64,7 +99,7 @@ class ListTableViewController: UITableViewController {
     
     // MARK: addTextField 완료 버튼 눌렀을 때 TableViewCell에 추가
     @IBAction func addTextFieldDidEndOnExit(_ sender: UITextField) {
-        stuffList.append(addTextField.text!)
+        shoppingDataList.append(ShoppingData(stuffName: addTextField.text!, isFavorite: false, isDone: false))
         
         addTextField.text?.removeAll()
         

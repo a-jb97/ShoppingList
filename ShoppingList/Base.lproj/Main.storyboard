@@ -171,8 +171,8 @@
                                     </constraints>
                                 </tableViewCellContentView>
                                 <connections>
-                                    <outlet property="checkButton" destination="GLW-Nz-7AY" id="SYU-D3-XOg"/>
                                     <outlet property="dateLabel" destination="peU-rP-IyN" id="HGA-Yb-LyG"/>
+                                    <outlet property="doneButton" destination="GLW-Nz-7AY" id="SYU-D3-XOg"/>
                                     <outlet property="favoriteButton" destination="Ugk-OX-Qak" id="e9r-Xk-DDs"/>
                                     <outlet property="stuffNameLabel" destination="cP7-nw-p65" id="faO-C0-2WM"/>
                                 </connections>
