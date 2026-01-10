@@ -9,7 +9,7 @@ import UIKit
 
 // MARK: 쇼핑 리스트 데이터 구조체
 struct ShoppingData {
-    let stuffName: String
+    var stuffName: String
     let date: Date = Date()
     var isFavorite: Bool
     var isDone: Bool
@@ -56,10 +56,27 @@ class ListTableViewController: UITableViewController {
         let cell = tableView.dequeueReusableCell(withIdentifier: ListTableViewCell.identifier, for: indexPath) as! ListTableViewCell
         
         cell.stuffNameLabel.text = shoppingDataList[indexPath.row].stuffName
+        // MARK: 완료 목록 취소선 긋기
+        if shoppingDataList[indexPath.row].isDone == true {
+            let cancelString = NSAttributedString(string: shoppingDataList[indexPath.row].stuffName, attributes: [.strikethroughStyle: NSUnderlineStyle.single.rawValue, .strikethroughColor: UIColor.lightGray])
+            
+            cell.stuffNameLabel.attributedText = cancelString
+            cell.stuffNameLabel.textColor = .lightGray
+        } else {
+            let normalString = NSAttributedString(string: shoppingDataList[indexPath.row].stuffName, attributes: [.strikethroughStyle: 0])
+            
+            cell.stuffNameLabel.attributedText = normalString
+            cell.stuffNameLabel.text = shoppingDataList[indexPath.row].stuffName
+            cell.stuffNameLabel.textColor = .black
+        }
+        
         cell.dateLabel.text = generateDateFormat(date: shoppingDataList[indexPath.row].date)
         
         cell.doneButton.tag = indexPath.row
         cell.doneButton.addTarget(self, action: #selector(doneButtonTapped), for: .touchUpInside)
+        
+        cell.favoriteButton.tag = indexPath.row
+        cell.favoriteButton.addTarget(self, action: #selector(favoriteButtonTapped), for: .touchUpInside)
         
         return cell
     }
