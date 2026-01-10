@@ -84,4 +84,17 @@ class ListTableViewController: UITableViewController {
         filterBackgroundView.layer.cornerRadius = 15
         doneBackgroundView.layer.cornerRadius = 15
     }
+    
+    // MARK: 닉네임 수정
+    @IBAction func nicknameChangeBarButton(_ sender: UIBarButtonItem) {
+        let vc = storyboard?.instantiateViewController(identifier: "ChangeNicknameViewController") as! ChangeNicknameViewController
+        
+        vc.title = "닉네임 수정"
+        
+        vc.changedNickname = { [weak self] nickname in
+            self?.title = "\(nickname)님의 쇼핑 목록"
+        }
+        
+        navigationController?.pushViewController(vc, animated: true)
+    }
 }

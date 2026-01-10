@@ -191,7 +191,7 @@
                         <barButtonItem key="rightBarButtonItem" image="person.circle" catalog="system" id="C5U-Im-CQH">
                             <color key="tintColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <connections>
-                                <segue destination="AUe-MB-5GK" kind="show" id="xm4-5r-n3P"/>
+                                <action selector="nicknameChangeBarButton:" destination="ffA-PF-2KC" id="gyO-5f-Ifb"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -215,27 +215,30 @@
         <!--프로필 수정-->
         <scene sceneID="LbG-bZ-OEE">
             <objects>
-                <viewController id="AUe-MB-5GK" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ChangeNicknameViewController" id="AUe-MB-5GK" customClass="ChangeNicknameViewController" customModule="ShoppingList" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="u6i-3Y-Rj1">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="변경할 닉네임을 입력해주세요" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="DVe-ny-PrW">
-                                <rect key="frame" x="16" y="200.33333333333334" width="361" height="51.666666666666657"/>
+                                <rect key="frame" x="16" y="146.33333333333334" width="361" height="51.666666666666657"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="DVe-ny-PrW" secondAttribute="height" multiplier="7:1" id="27e-yF-sbo"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <action selector="nicknameTextFieldDidEndOnExit:" destination="AUe-MB-5GK" eventType="editingDidEndOnExit" id="wcY-Iq-PiR"/>
+                                </connections>
                             </textField>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="사용하실 닉네임을 입력해주세요." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rKI-76-XKj">
-                                <rect key="frame" x="32" y="258" width="155.66666666666666" height="14.333333333333314"/>
+                                <rect key="frame" x="32" y="204" width="155.66666666666666" height="14.333333333333343"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                 <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="사용자 정보" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="p9n-T4-2FL">
-                                <rect key="frame" x="32" y="172" width="78" height="20.333333333333343"/>
+                                <rect key="frame" x="32" y="117.99999999999999" width="78" height="20.333333333333329"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
@@ -256,8 +259,14 @@
                     <navigationItem key="navigationItem" title="프로필 수정" id="qmW-s1-SG2">
                         <barButtonItem key="rightBarButtonItem" title="완료" id="aC5-MP-zAk">
                             <color key="tintColor" name="AccentColor"/>
+                            <connections>
+                                <action selector="doneBarButtonTapped:" destination="AUe-MB-5GK" id="R8G-z6-NsQ"/>
+                            </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="nicknameTextField" destination="DVe-ny-PrW" id="P1U-TQ-xNL"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="WMz-YV-e2D" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -286,10 +295,10 @@
         <image name="line.3.horizontal.decrease.circle" catalog="system" width="128" height="123"/>
         <image name="person.circle" catalog="system" width="128" height="123"/>
         <namedColor name="AccentColor">
-            <color red="0.36470588235294116" green="0.36206057670000003" blue="0.8706054688" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.36500000953674316" green="0.3619999885559082" blue="0.87099999189376831" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <namedColor name="BackgroundColor">
-            <color red="0.94921875" green="0.94921875" blue="0.96875" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.94900000095367432" green="0.94900000095367432" blue="0.96899998188018799" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
