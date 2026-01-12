@@ -24,11 +24,7 @@ class ListTableViewController: UITableViewController {
     @IBOutlet var doneBackgroundView: UIView!
     @IBOutlet var doneLabel: UILabel!
     
-    var shoppingDataList: [
-        ShoppingData] = [
-            ShoppingData(stuffName: "오버핏 스트라이프 셔츠", isFavorite: false, isDone: false),
-            ShoppingData(stuffName: "맥세이프 충전기", isFavorite: false, isDone: false)
-        ]
+    var shoppingDataList: [ShoppingData] = []
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,7 +48,6 @@ class ListTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        
         let cell = tableView.dequeueReusableCell(withIdentifier: ListTableViewCell.identifier, for: indexPath) as! ListTableViewCell
         
         cell.stuffNameLabel.text = shoppingDataList[indexPath.row].stuffName
@@ -68,6 +63,22 @@ class ListTableViewController: UITableViewController {
             cell.stuffNameLabel.attributedText = normalString
             cell.stuffNameLabel.text = shoppingDataList[indexPath.row].stuffName
             cell.stuffNameLabel.textColor = .black
+        }
+        
+        if shoppingDataList[indexPath.row].isDone == false {
+            cell.doneButton.setImage(UIImage(systemName: "circle"), for: .normal)
+            cell.doneButton.tintColor = .lightGray
+        } else {
+            cell.doneButton.setImage(UIImage(systemName: "checkmark.circle.fill"), for: .normal)
+            cell.doneButton.tintColor = .accent
+        }
+        
+        if shoppingDataList[indexPath.row].isFavorite == false {
+            cell.favoriteButton.setImage(UIImage(systemName: "star"), for: .normal)
+            cell.favoriteButton.tintColor = .lightGray
+        } else {
+            cell.favoriteButton.setImage(UIImage(systemName: "star.fill"), for: .normal)
+            cell.favoriteButton.tintColor = .accent
         }
         
         cell.dateLabel.text = generateDateFormat(date: shoppingDataList[indexPath.row].date)
@@ -127,6 +138,8 @@ class ListTableViewController: UITableViewController {
             
             tableView.deleteRows(at: [indexPath], with: .automatic)
         }
+        
+        tableView.reloadData()
     }
     
     // MARK: Delete -> 삭제로 변경
@@ -138,9 +151,9 @@ class ListTableViewController: UITableViewController {
     @IBAction func addTextFieldDidEndOnExit(_ sender: UITextField) {
         shoppingDataList.append(ShoppingData(stuffName: addTextField.text!, isFavorite: false, isDone: false))
         
-        addTextField.text?.removeAll()
-        
         tableView.reloadData()
+        
+        addTextField.text?.removeAll()
     }
     
     // MARK: View 터치 시 키보드 내려가기
@@ -155,6 +168,28 @@ class ListTableViewController: UITableViewController {
         
         filterBackgroundView.layer.cornerRadius = 15
         doneBackgroundView.layer.cornerRadius = 15
+    }
+    
+    @IBAction func filterButtonTapped(_ sender: UIBarButtonItem) {
+        let actionSheet = UIAlertController(title: "필터", message: "", preferredStyle: .actionSheet)
+        
+        let favorite = UIAlertAction(title: "즐거찾기", style: .default) { _ in
+            print("즐겨찾기")
+        }
+        
+        let notDone = UIAlertAction(title: "미완료", style: .default) { _ in
+            print("미완료")
+        }
+        
+        let all = UIAlertAction(title: "전체 보기", style: .default) { _ in
+            print("전체 보기")
+        }
+        
+        actionSheet.addAction(favorite)
+        actionSheet.addAction(notDone)
+        actionSheet.addAction(all)
+        
+        present(actionSheet, animated:  true)
     }
     
     // MARK: 닉네임 수정

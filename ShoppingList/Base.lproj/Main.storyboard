@@ -38,10 +38,10 @@
                                             <rect key="frame" x="0.0" y="0.0" width="174.66666666666666" height="72"/>
                                             <subviews>
                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="g2t-VE-MpB">
-                                                    <rect key="frame" x="16" y="16" width="48" height="40"/>
+                                                    <rect key="frame" x="15.999999999999996" y="16" width="44.666666666666657" height="40"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="필터 결과" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PMv-vD-S0P">
-                                                            <rect key="frame" x="0.0" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="44.666666666666664" height="17"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="17" id="76q-O2-qPo"/>
                                                             </constraints>
@@ -49,8 +49,8 @@
                                                             <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1rC-5c-lP3">
-                                                            <rect key="frame" x="0.0" y="19" width="48" height="21"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0개" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1rC-5c-lP3">
+                                                            <rect key="frame" x="0.0" y="19" width="44.666666666666664" height="21"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
@@ -69,10 +69,10 @@
                                             <rect key="frame" x="186.66666666666663" y="0.0" width="174.33333333333337" height="72"/>
                                             <subviews>
                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="WKv-88-ccE">
-                                                    <rect key="frame" x="16" y="16" width="48" height="40"/>
+                                                    <rect key="frame" x="15.999999999999996" y="16" width="44.666666666666657" height="40"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="완료 항목" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="W1b-eU-d3T">
-                                                            <rect key="frame" x="0.0" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="44.666666666666664" height="17"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="17" id="98q-nB-72P"/>
                                                             </constraints>
@@ -80,8 +80,8 @@
                                                             <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JW8-an-whG">
-                                                            <rect key="frame" x="0.0" y="19" width="48" height="21"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0개" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JW8-an-whG">
+                                                            <rect key="frame" x="0.0" y="19" width="44.666666666666664" height="21"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                             <color key="textColor" name="AccentColor"/>
                                                             <nil key="highlightedColor"/>
@@ -186,7 +186,10 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="Jade님의 쇼핑 목록" id="edM-Yq-Wm6">
                         <barButtonItem key="leftBarButtonItem" image="line.3.horizontal.decrease.circle" catalog="system" id="Pt4-qu-vCR">
-                            <color key="tintColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <color key="tintColor" name="AccentColor"/>
+                            <connections>
+                                <action selector="filterButtonTapped:" destination="ffA-PF-2KC" id="QxL-hB-91e"/>
+                            </connections>
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="person.circle" catalog="system" id="C5U-Im-CQH">
                             <color key="tintColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
