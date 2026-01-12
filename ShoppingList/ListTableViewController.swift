@@ -24,6 +24,14 @@ class ListTableViewController: UITableViewController {
     @IBOutlet var doneBackgroundView: UIView!
     @IBOutlet var doneLabel: UILabel!
     
+    enum FilterType {
+        case all
+        case notDone
+        case favorite
+    }
+    
+    var currentFilter: FilterType = .all
+    
     var shoppingDataList: [ShoppingData] = []
     
     override func viewDidLoad() {
@@ -51,6 +59,7 @@ class ListTableViewController: UITableViewController {
         let cell = tableView.dequeueReusableCell(withIdentifier: ListTableViewCell.identifier, for: indexPath) as! ListTableViewCell
         
         cell.stuffNameLabel.text = shoppingDataList[indexPath.row].stuffName
+        
         // MARK: 완료 목록 취소선 긋기
         if shoppingDataList[indexPath.row].isDone == true {
             let cancelString = NSAttributedString(string: shoppingDataList[indexPath.row].stuffName, attributes: [.strikethroughStyle: NSUnderlineStyle.single.rawValue, .strikethroughColor: UIColor.lightGray])
@@ -90,6 +99,19 @@ class ListTableViewController: UITableViewController {
         cell.favoriteButton.addTarget(self, action: #selector(favoriteButtonTapped), for: .touchUpInside)
         
         return cell
+    }
+    
+    override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        let cell = shoppingDataList[indexPath.row]
+        
+        switch currentFilter {
+        case .all:
+            return UITableView.automaticDimension
+        case .notDone:
+            return cell.isDone ? 0 : UITableView.automaticDimension
+        case .favorite:
+            return cell.isFavorite ? UITableView.automaticDimension : 0
+        }
     }
     
     // MARK: 완료 버튼 기능 메서드
@@ -173,16 +195,19 @@ class ListTableViewController: UITableViewController {
     @IBAction func filterButtonTapped(_ sender: UIBarButtonItem) {
         let actionSheet = UIAlertController(title: "필터", message: "", preferredStyle: .actionSheet)
         
-        let favorite = UIAlertAction(title: "즐거찾기", style: .default) { _ in
-            print("즐겨찾기")
+        let favorite = UIAlertAction(title: "즐겨찾기", style: .default) { _ in
+            self.currentFilter = .favorite
+            self.tableView.reloadData()
         }
         
         let notDone = UIAlertAction(title: "미완료", style: .default) { _ in
-            print("미완료")
+            self.currentFilter = .notDone
+            self.tableView.reloadData()
         }
         
         let all = UIAlertAction(title: "전체 보기", style: .default) { _ in
-            print("전체 보기")
+            self.currentFilter = .all
+            self.tableView.reloadData()
         }
         
         actionSheet.addAction(favorite)
