@@ -51,7 +51,7 @@
                                                         </label>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0개" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1rC-5c-lP3">
                                                             <rect key="frame" x="0.0" y="19" width="44.666666666666664" height="21"/>
-                                                            <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
@@ -82,7 +82,7 @@
                                                         </label>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0개" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JW8-an-whG">
                                                             <rect key="frame" x="0.0" y="19" width="44.666666666666664" height="21"/>
-                                                            <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
                                                             <color key="textColor" name="AccentColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
@@ -156,7 +156,7 @@
                                             </subviews>
                                         </stackView>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="기한 지남" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AP5-wR-xk2">
-                                            <rect key="frame" x="126.33333333333333" y="44" width="52.333333333333329" height="17"/>
+                                            <rect key="frame" x="126.99999999999999" y="36" width="52.333333333333329" height="17"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" systemColor="systemRedColor"/>
                                             <nil key="highlightedColor"/>
@@ -165,11 +165,10 @@
                                     <constraints>
                                         <constraint firstItem="ifA-o9-9Ib" firstAttribute="leading" secondItem="GLW-Nz-7AY" secondAttribute="trailing" constant="16" id="8qL-5p-YlC"/>
                                         <constraint firstAttribute="bottomMargin" secondItem="GLW-Nz-7AY" secondAttribute="bottom" constant="8" id="93d-bd-cML"/>
+                                        <constraint firstItem="AP5-wR-xk2" firstAttribute="leading" secondItem="GLW-Nz-7AY" secondAttribute="trailing" constant="76" id="Fjn-GK-Gnl"/>
                                         <constraint firstItem="ifA-o9-9Ib" firstAttribute="centerY" secondItem="K8V-oc-rDT" secondAttribute="centerY" id="Gac-67-Dap"/>
-                                        <constraint firstItem="AP5-wR-xk2" firstAttribute="leading" secondItem="ifA-o9-9Ib" secondAttribute="trailing" constant="8" id="Q9N-Fk-JC4"/>
                                         <constraint firstAttribute="trailing" secondItem="Ugk-OX-Qak" secondAttribute="trailing" constant="16" id="QZq-Tf-lDQ"/>
-                                        <constraint firstAttribute="bottom" secondItem="AP5-wR-xk2" secondAttribute="bottom" constant="20" id="RWU-qU-z6x"/>
-                                        <constraint firstItem="Ugk-OX-Qak" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="AP5-wR-xk2" secondAttribute="trailing" constant="8" symbolic="YES" id="UFG-C4-Gv2"/>
+                                        <constraint firstAttribute="bottom" secondItem="AP5-wR-xk2" secondAttribute="bottom" constant="28" id="RWU-qU-z6x"/>
                                         <constraint firstItem="Ugk-OX-Qak" firstAttribute="top" secondItem="K8V-oc-rDT" secondAttribute="topMargin" constant="8" id="aht-MN-Ib9"/>
                                         <constraint firstItem="GLW-Nz-7AY" firstAttribute="leading" secondItem="K8V-oc-rDT" secondAttribute="leading" constant="16" id="inl-ET-Vzd"/>
                                         <constraint firstItem="GLW-Nz-7AY" firstAttribute="top" secondItem="K8V-oc-rDT" secondAttribute="topMargin" constant="8" id="lvg-XK-agz"/>
@@ -181,6 +180,7 @@
                                 </tableViewCellContentView>
                                 <connections>
                                     <outlet property="dateLabel" destination="peU-rP-IyN" id="HGA-Yb-LyG"/>
+                                    <outlet property="dateOutLabel" destination="AP5-wR-xk2" id="A9i-p8-OKL"/>
                                     <outlet property="doneButton" destination="GLW-Nz-7AY" id="SYU-D3-XOg"/>
                                     <outlet property="favoriteButton" destination="Ugk-OX-Qak" id="e9r-Xk-DDs"/>
                                     <outlet property="stuffNameLabel" destination="cP7-nw-p65" id="faO-C0-2WM"/>

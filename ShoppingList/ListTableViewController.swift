@@ -98,6 +98,15 @@ class ListTableViewController: UITableViewController {
         cell.favoriteButton.tag = indexPath.row
         cell.favoriteButton.addTarget(self, action: #selector(favoriteButtonTapped), for: .touchUpInside)
         
+        // 기한 체크
+        if Calendar.current.isDateInToday(shoppingDataList[indexPath.row].date) {
+            cell.dateOutLabel.isHidden = true
+        } else if shoppingDataList[indexPath.row].date < Date() {
+            cell.dateOutLabel.isHidden = false
+        } else {
+            cell.dateOutLabel.isHidden = true
+        }
+        
         return cell
     }
     
@@ -114,7 +123,7 @@ class ListTableViewController: UITableViewController {
         }
     }
     
-    // MARK: 완료 버튼 기능 메서드
+    // MARK: 완료 버튼 기능
     @objc private func doneButtonTapped(_ sender: UIButton) {
         if shoppingDataList[sender.tag].isDone == true {
             shoppingDataList[sender.tag].isDone = false
@@ -128,12 +137,16 @@ class ListTableViewController: UITableViewController {
             sender.tintColor = .accent
         }
         
-        print(shoppingDataList[sender.tag].isDone)
+        let doneCount = shoppingDataList.filter {
+            $0.isDone
+        }.count
+        
+        doneLabel.text = "\(doneCount)개"
         
         tableView.reloadData()
     }
     
-    // MARK: 즐겨찾기 버튼 기능 메서드
+    // MARK: 즐겨찾기 버튼 기능
     @objc private func favoriteButtonTapped(_ sender: UIButton) {
         if shoppingDataList[sender.tag].isFavorite == true {
             shoppingDataList[sender.tag].isFavorite = false
@@ -152,7 +165,6 @@ class ListTableViewController: UITableViewController {
         tableView.reloadData()
     }
     
-    
     // MARK: 스와이프해서 데이터, 셀 삭제
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
@@ -160,6 +172,29 @@ class ListTableViewController: UITableViewController {
             
             tableView.deleteRows(at: [indexPath], with: .automatic)
         }
+        
+        switch currentFilter {
+        case .favorite:
+            let favoriteCount = self.shoppingDataList.filter {
+                $0.isFavorite
+            }.count
+            
+            resultFilterLabel.text = "\(favoriteCount)개"
+        case .all:
+            resultFilterLabel.text = "\(self.shoppingDataList.count)개"
+        case .notDone:
+            let notDoneCount = self.shoppingDataList.filter {
+                !$0.isDone
+            }.count
+            
+            self.resultFilterLabel.text = "\(notDoneCount)개"
+        }
+        
+        let doneCount = shoppingDataList.filter {
+            $0.isDone
+        }.count
+        
+        doneLabel.text = "\(doneCount)개"
         
         tableView.reloadData()
     }
@@ -172,6 +207,8 @@ class ListTableViewController: UITableViewController {
     // MARK: addTextField 완료 버튼 눌렀을 때 TableViewCell에 추가
     @IBAction func addTextFieldDidEndOnExit(_ sender: UITextField) {
         shoppingDataList.append(ShoppingData(stuffName: addTextField.text!, isFavorite: false, isDone: false))
+        
+        resultFilterLabel.text = "\(shoppingDataList.count)개"
         
         tableView.reloadData()
         
@@ -192,21 +229,36 @@ class ListTableViewController: UITableViewController {
         doneBackgroundView.layer.cornerRadius = 15
     }
     
+    // MARK: 필터 기능
     @IBAction func filterButtonTapped(_ sender: UIBarButtonItem) {
         let actionSheet = UIAlertController(title: "필터", message: "", preferredStyle: .actionSheet)
         
         let favorite = UIAlertAction(title: "즐겨찾기", style: .default) { _ in
             self.currentFilter = .favorite
+            
+            let favoriteCount = self.shoppingDataList.filter {
+                $0.isFavorite
+            }.count
+            
+            self.resultFilterLabel.text = "\(favoriteCount)개"
             self.tableView.reloadData()
         }
         
         let notDone = UIAlertAction(title: "미완료", style: .default) { _ in
             self.currentFilter = .notDone
+            
+            let notDoneCount = self.shoppingDataList.filter {
+                !$0.isDone
+            }.count
+            
+            self.resultFilterLabel.text = "\(notDoneCount)개"
             self.tableView.reloadData()
         }
         
         let all = UIAlertAction(title: "전체 보기", style: .default) { _ in
             self.currentFilter = .all
+            
+            self.resultFilterLabel.text = "\(self.shoppingDataList.count)개"
             self.tableView.reloadData()
         }
         

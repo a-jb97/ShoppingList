@@ -13,6 +13,7 @@ class ListTableViewCell: UITableViewCell {
     @IBOutlet var doneButton: UIButton!
     @IBOutlet var stuffNameLabel: UILabel!
     @IBOutlet var dateLabel: UILabel!
+    @IBOutlet var dateOutLabel: UILabel!
     @IBOutlet var favoriteButton: UIButton!
     
     override func awakeFromNib() {
