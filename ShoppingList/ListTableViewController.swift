@@ -241,10 +241,6 @@ class ListTableViewController: UITableViewController {
         let favorite = UIAlertAction(title: "즐겨찾기", style: .default) { _ in
             self.currentFilter = .favorite
             
-//            let favoriteCount = self.shoppingDataList.filter {
-//                $0.isFavorite
-//            }.count
-            
             if self.currentFilter == .favorite {
                 self.filteredList = self.shoppingDataList.filter {
                     $0.isFavorite
@@ -257,10 +253,6 @@ class ListTableViewController: UITableViewController {
         
         let notDone = UIAlertAction(title: "미완료", style: .default) { _ in
             self.currentFilter = .notDone
-            
-//            let notDoneCount = self.shoppingDataList.filter {
-//                !$0.isDone
-//            }.count
             
             if self.currentFilter == .notDone {
                 self.filteredList = self.shoppingDataList.filter {
